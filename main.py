@@ -32,9 +32,7 @@ def main():
     if not text.strip():
         raise ValueError("entry must not be only whitespace")
     path = resolve_output_path()
-    directory = os.path.dirname(path)
-    if directory:
-        os.makedirs(directory, exist_ok=True)
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(text)
     os.chmod(path, 0o644)
